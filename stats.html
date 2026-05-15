@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taka Taka — By the Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#000;
+  --card-bg:#0c0c0c;
+  --card-border:#1e1e1e;
+  --card-border-hover:#3a3a3a;
+  --white:#fff;
+  --gray:#6e6e6e;
+  --dim:#333;
+  --badge-border:#2a2a2a;
+}
+
+html{font-size:16px;scroll-behavior:smooth}
+
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:80px 80px;
+  color:var(--white);
+  font-family:'Space Grotesk', system-ui, sans-serif;
+  min-height:100vh;
+  padding:clamp(36px,5vw,68px) clamp(24px,4vw,56px) clamp(60px,8vw,100px);
+}
+
+/* ── Brand ── */
+.brand{
+  font-size:10px;
+  letter-spacing:.22em;
+  color:var(--dim);
+  text-transform:uppercase;
+  margin-bottom:clamp(28px,4vw,48px);
+  font-weight:400;
+}
+
+/* ── Header ── */
+h1{
+  font-size:clamp(38px,7vw,72px);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:-.025em;
+  line-height:1;
+  margin-bottom:14px;
+}
+.rule{width:100%;height:1.5px;background:var(--white);margin-bottom:10px}
+.sub{
+  font-size:10px;
+  letter-spacing:.18em;
+  color:var(--dim);
+  text-transform:uppercase;
+  font-weight:400;
+  margin-bottom:clamp(36px,5vw,60px);
+}
+
+/* ── Grid ── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(8px,1.2vw,14px);
+  width:100%;
+}
+
+/* ── Card ── */
+.card{
+  background:var(--card-bg);
+  border:.6px solid var(--card-border);
+  border-radius:9px;
+  padding:clamp(20px,2.8vw,36px);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:clamp(160px,22vw,260px);
+  transition:border-color 250ms ease;
+  cursor:default;
+}
+.card:hover{border-color:var(--card-border-hover)}
+
+/* Badge — top right */
+.badge{
+  position:absolute;
+  top:clamp(12px,1.5vw,16px);
+  right:clamp(12px,1.5vw,16px);
+  font-size:8px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gray);
+  border:.5px solid var(--badge-border);
+  border-radius:4px;
+  padding:3px 8px;
+  font-weight:500;
+  background:rgba(255,255,255,.02);
+  line-height:1.4;
+}
+
+/* Number */
+.num{
+  font-size:clamp(48px,7.5vw,110px);
+  font-weight:700;
+  letter-spacing:-.03em;
+  line-height:1;
+  margin-top:auto;
+  margin-bottom:clamp(10px,1.4vw,18px);
+}
+
+.divider{height:.5px;background:#191919;margin-bottom:clamp(10px,1.2vw,14px)}
+
+.lbl{
+  font-size:clamp(9px,1vw,11px);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gray);
+  font-weight:400;
+}
+
+/* ── Responsive ── */
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="brand">Taka Taka Label</div>
+
+<h1>By the Numbers</h1>
+<div class="rule"></div>
+<p class="sub">2016 – 2026</p>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="num">2016</div>
+    <div class="divider"></div>
+    <div class="lbl">Founded</div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Vinyl</div>
+    <div class="num">3</div>
+    <div class="divider"></div>
+    <div class="lbl">Vinyl Releases</div>
+  </div>
+
+  <div class="card">
+    <div class="badge">Digital</div>
+    <div class="num">11</div>
+    <div class="divider"></div>
+    <div class="lbl">Digital Releases</div>
+  </div>
+
+  <div class="card">
+    <div class="num">56</div>
+    <div class="divider"></div>
+    <div class="lbl">Podcast Episodes</div>
+  </div>
+
+  <div class="card">
+    <div class="num">2,298</div>
+    <div class="divider"></div>
+    <div class="lbl">SoundCloud Followers</div>
+  </div>
+
+  <div class="card">
+    <div class="num">951</div>
+    <div class="divider"></div>
+    <div class="lbl">Instagram Followers</div>
+  </div>
+
+</div>
+</body>
+</html>

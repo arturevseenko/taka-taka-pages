@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taka Taka — Events & Venues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#000;
+  --white:#fff;
+  --gray:#5e5e5e;
+  --dim:#2e2e2e;
+  --sep:#161616;
+  --hover:#fff;
+}
+
+html{font-size:16px;scroll-behavior:smooth}
+
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:80px 80px;
+  color:var(--white);
+  font-family:'Space Grotesk', system-ui, sans-serif;
+  min-height:100vh;
+  padding:clamp(36px,5vw,68px) clamp(24px,4vw,56px) clamp(80px,10vw,120px);
+  overflow-x:hidden;
+}
+
+/* ── Ghost text on hover ── */
+#ghost{
+  position:fixed;
+  bottom:-8px;
+  right:clamp(20px,4vw,50px);
+  font-size:clamp(64px,11vw,160px);
+  font-weight:700;
+  letter-spacing:-.04em;
+  line-height:1;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.045);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .18s ease;
+  text-align:right;
+  max-width:75vw;
+  word-break:break-word;
+  z-index:0;
+  user-select:none;
+}
+#ghost.visible{opacity:1}
+
+/* ── Brand ── */
+.brand{
+  font-size:10px;
+  letter-spacing:.22em;
+  color:var(--dim);
+  text-transform:uppercase;
+  margin-bottom:clamp(28px,4vw,48px);
+  font-weight:400;
+  position:relative;z-index:1;
+}
+
+/* ── Header ── */
+h1{
+  font-size:clamp(38px,7vw,72px);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:-.025em;
+  line-height:1;
+  margin-bottom:14px;
+  position:relative;z-index:1;
+}
+.rule{width:100%;height:1.5px;background:var(--white);margin-bottom:10px;position:relative;z-index:1}
+.sub{
+  font-size:10px;
+  letter-spacing:.18em;
+  color:var(--dim);
+  text-transform:uppercase;
+  font-weight:400;
+  margin-bottom:clamp(40px,6vw,68px);
+  position:relative;z-index:1;
+}
+
+/* ── Two-column layout ── */
+.columns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 clamp(40px,5vw,80px);
+  width:100%;
+  position:relative;z-index:1;
+}
+
+/* ── Country block ── */
+.country{margin-bottom:clamp(36px,5vw,56px)}
+
+.country-label{
+  font-size:9px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--dim);
+  font-weight:400;
+  margin-bottom:clamp(16px,2vw,24px);
+  padding-bottom:8px;
+  border-bottom:.5px solid #0f0f0f;
+}
+
+/* ── City block ── */
+.city{margin-bottom:clamp(22px,3vw,32px)}
+
+.city-name{
+  font-size:clamp(13px,1.3vw,16px);
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--white);
+  margin-bottom:6px;
+}
+.city-sep{
+  height:.5px;
+  background:var(--sep);
+  margin-bottom:clamp(10px,1.4vw,16px);
+}
+
+/* ── Venue items ── */
+.venue-list{display:flex;flex-direction:column;gap:0}
+
+.venue-item{
+  display:block;
+  font-size:clamp(13px,1.15vw,17px);
+  font-weight:400;
+  color:var(--gray);
+  line-height:1;
+  padding:clamp(6px,.8vw,11px) 0;
+  border-bottom:.5px solid #0d0d0d;
+  cursor:default;
+  transition:color .15s ease, padding-left .15s ease, border-color .15s ease;
+  position:relative;
+  letter-spacing:.01em;
+}
+.venue-item:last-child{border-bottom:none}
+.venue-item:hover{
+  color:var(--white);
+  padding-left:10px;
+  border-bottom-color:#222;
+}
+
+/* ── Responsive ── */
+@media(max-width:700px){
+  .columns{grid-template-columns:1fr}
+  #ghost{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  #ghost{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Ghost hover text -->
+<div id="ghost"></div>
+
+<div class="brand">Taka Taka Label</div>
+
+<h1>Events & Venues</h1>
+<div class="rule"></div>
+<p class="sub">Selected Venues · 2016 – 2026</p>
+
+<div class="columns">
+
+  <!-- LEFT -->
+  <div>
+    <div class="country">
+      <div class="country-label">Russia</div>
+
+      <div class="city">
+        <div class="city-name">Saint-Petersburg</div>
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">360 BAR</span>
+          <span class="venue-item">ATS Space / BASE</span>
+          <span class="venue-item">BARAKOBAMABAR</span>
+          <span class="venue-item">БАР СИНТЕЗАТОР</span>
+          <span class="venue-item">BLANK</span>
+          <span class="venue-item">EASY BAR</span>
+          <span class="venue-item">EFIR CLUB</span>
+          <span class="venue-item">FRIENDS ONLY BAR</span>
+          <span class="venue-item">GRIBOEDOV CLUB</span>
+          <span class="venue-item">HEISENBERG</span>
+          <span class="venue-item">IBIZA BEACH BAR</span>
+          <span class="venue-item">IGRATEKA</span>
+          <span class="venue-item">MARA MIRU</span>
+          <span class="venue-item">МАЯК</span>
+          <span class="venue-item">Mixed Bar</span>
+          <span class="venue-item">Mosaique</span>
+          <span class="venue-item">MY NAME IS</span>
+          <span class="venue-item">QADRAT STUDIO</span>
+          <span class="venue-item">Ритмы</span>
+          <span class="venue-item">Севкабель Мачты</span>
+          <span class="venue-item">Stackenschneider</span>
+          <span class="venue-item">THE OFFISCE on air</span>
+          <span class="venue-item">The Noodist</span>
+          <span class="venue-item">VNVNC</span>
+          <span class="venue-item">ZaLive</span>
+        </div>
+      </div>
+
+      <div class="city">
+        <div class="city-name">Moscow</div>
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">DISSIDENT</span>
+          <span class="venue-item">ГОЛОВУ С ПЛЕЧ pre-party bar</span>
+          <span class="venue-item">Продукты кафе-бар</span>
+          <span class="venue-item">Сирин</span>
+          <span class="venue-item">Шалфей и Полынь</span>
+        </div>
+      </div>
+
+      <div class="city">
+        <div class="city-name">Kazan</div>
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">One More Bar</span>
+        </div>
+      </div>
+
+      <div class="city">
+        <div class="city-name">Kaliningrad</div>
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">Reporter Club</span>
+        </div>
+      </div>
+
+      <div class="city">
+        <div class="city-name">Syktyvkar</div>
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">BPMBAR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div>
+    <div class="country">
+      <div class="country-label">Thailand</div>
+      <div class="city">
+        <div class="city-name">Phuket</div>
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">Sedo Izikura</span>
+          <span class="venue-item">Sensorica Rooftop</span>
+          <span class="venue-item">SN50 Bar</span>
+          <span class="venue-item">The Commune</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="country">
+      <div class="country-label">Indonesia</div>
+      <div class="city">
+        <div class="city-name">Bali</div>
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">Mangata</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="country">
+      <div class="country-label">Germany</div>
+      <div class="city">
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">TONSTODIO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="country">
+      <div class="country-label">Denmark</div>
+      <div class="city">
+        <div class="city-name">Copenhagen</div>
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">Madenitaly @ H15</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="country">
+      <div class="country-label">Festivals</div>
+      <div class="city">
+        <div class="city-sep"></div>
+        <div class="venue-list">
+          <span class="venue-item">Kastry Fest</span>
+          <span class="venue-item">Solar Systo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ghost = document.getElementById('ghost');
+let timer;
+
+document.querySelectorAll('.venue-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    clearTimeout(timer);
+    ghost.textContent = el.textContent.trim();
+    ghost.classList.add('visible');
+  });
+  el.addEventListener('mouseleave', () => {
+    timer = setTimeout(() => ghost.classList.remove('visible'), 120);
+  });
+});
+</script>
+</body>
+</html>
